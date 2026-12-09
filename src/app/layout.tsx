@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { Geist, Geist_Mono, Bricolage_Grotesque } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { ThemeProvider } from "next-themes";
@@ -17,14 +17,13 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-// Display face for the AgentPlane case study only. preload:false keeps it off
-// the critical path of the main page; it is fetched when the dialog opens.
-const display = Instrument_Serif({
+// Display face for headings. Variable with optical size and width axes, so
+// large headlines get tight, characterful forms and small ones stay legible.
+const display = Bricolage_Grotesque({
   variable: "--font-display",
   subsets: ["latin"],
-  weight: "400",
+  axes: ["opsz", "wdth"],
   display: "swap",
-  preload: false,
 });
 
 export const metadata: Metadata = {

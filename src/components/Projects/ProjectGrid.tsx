@@ -75,11 +75,7 @@ export default function ProjectGrid({ caseStudies = {} }: Props) {
                 transition={{ duration: 0.3, delay: index * 0.05 }}
               >
                 <Card
-                  className={`glass h-full flex flex-col ${
-                    project.caseStudy && caseStudies[project.caseStudy]
-                      ? "ring-1 ring-primary/40"
-                      : ""
-                  }`}
+                  className="glass h-full flex flex-col"
                 >
                   <CardHeader>
                     <div className="flex items-start justify-between gap-2">
@@ -121,7 +117,7 @@ export default function ProjectGrid({ caseStudies = {} }: Props) {
                               Case study
                             </Button>
                           </DialogTrigger>
-                          <DialogContent className="sm:max-w-5xl max-h-[90vh] overflow-y-auto p-0 gap-0 border-[#24343f] bg-[#0b1016] text-[#dfe7ea]">
+                          <DialogContent className="sm:max-w-5xl max-h-[90vh] overflow-y-auto p-0 gap-0 border-[#2a4766] bg-[#0d2540] text-[#eaf0e4]">
                             {caseStudies[project.caseStudy]}
                           </DialogContent>
                         </Dialog>
