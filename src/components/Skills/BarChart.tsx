@@ -1,6 +1,5 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { useTheme } from "next-themes";
 import { motion } from "framer-motion";
 import {
@@ -14,6 +13,7 @@ import {
   Cell,
 } from "recharts";
 import skillsData from "@/data/skills.json";
+import { useHydrated } from "@/lib/use-hydrated";
 
 // Flatten all skills and sort by years
 const allSkills = skillsData.categories
@@ -32,11 +32,7 @@ const chartColors = [
 
 export default function BarChart() {
   const { resolvedTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  const mounted = useHydrated();
 
   // Theme-aware colors
   const isDark = mounted && resolvedTheme === "dark";
@@ -86,7 +82,7 @@ export default function BarChart() {
             formatter={(value) => [`${value} years`, "Experience"]}
           />
           <Bar dataKey="years" radius={[0, 4, 4, 0]}>
-            {allSkills.map((entry, index) => (
+            {allSkills.map((_, index) => (
               <Cell key={`cell-${index}`} fill={chartColors[index % chartColors.length]} />
             ))}
           </Bar>

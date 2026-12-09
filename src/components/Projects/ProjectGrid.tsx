@@ -1,14 +1,24 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { ExternalLink, Github } from "lucide-react";
+import {
+  Dialog,
+  DialogContent,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import { BookOpen, ExternalLink, Github } from "lucide-react";
 import projectsData from "@/data/projects.json";
 
-export default function ProjectGrid() {
+type Props = {
+  /** Server-rendered case-study bodies keyed by project.caseStudy. */
+  caseStudies?: Record<string, ReactNode>;
+};
+
+export default function ProjectGrid({ caseStudies = {} }: Props) {
   const [filter, setFilter] = useState("All");
 
   const filteredProjects =
@@ -64,7 +74,9 @@ export default function ProjectGrid() {
                 exit={{ opacity: 0, scale: 0.9 }}
                 transition={{ duration: 0.3, delay: index * 0.05 }}
               >
-                <Card className="glass h-full flex flex-col">
+                <Card
+                  className="glass h-full flex flex-col"
+                >
                   <CardHeader>
                     <div className="flex items-start justify-between gap-2">
                       <CardTitle className="text-lg">{project.name}</CardTitle>
@@ -96,7 +108,20 @@ export default function ProjectGrid() {
                       )}
                     </div>
 
-                    <div className="flex gap-2">
+                    <div className="flex flex-wrap gap-2">
+                      {project.caseStudy && caseStudies[project.caseStudy] && (
+                        <Dialog>
+                          <DialogTrigger asChild>
+                            <Button size="sm">
+                              <BookOpen className="w-4 h-4 mr-1" />
+                              Case study
+                            </Button>
+                          </DialogTrigger>
+                          <DialogContent className="sm:max-w-5xl max-h-[90vh] overflow-y-auto p-0 gap-0 border-[#2a4766] bg-[#0d2540] text-[#eaf0e4]">
+                            {caseStudies[project.caseStudy]}
+                          </DialogContent>
+                        </Dialog>
+                      )}
                       {project.github && (
                         <Button variant="outline" size="sm" asChild>
                           <a

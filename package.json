@@ -18,6 +18,8 @@
     "@radix-ui/react-tooltip": "^1.2.8",
     "@react-pdf/renderer": "^4.3.2",
     "@tailwindcss/typography": "^0.5.19",
+    "@vercel/analytics": "^2.0.1",
+    "@vercel/speed-insights": "^2.1.1",
     "ai": "^6.0.27",
     "chart.js": "^4.5.1",
     "class-variance-authority": "^0.7.1",
