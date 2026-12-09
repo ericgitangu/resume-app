@@ -183,11 +183,14 @@ section {
   scroll-margin-top: 80px;
 }
 
-/* Display face for portfolio headings (Bricolage Grotesque via next/font). */
-h1, h2 {
+/* Display face (Bricolage Grotesque via next/font) for headings inside the
+   AgentPlane case study only. Scoped to .ap-study so the rest of the portfolio
+   keeps its Geist headings. Per-heading letter-spacing (e.g. .ap-title) stays
+   owned by those classes, not this element rule. */
+.ap-study h1,
+.ap-study h2 {
   font-family: var(--font-display), var(--font-geist), sans-serif;
   font-optical-sizing: auto;
-  letter-spacing: -0.02em;
 }
 
 /* ---------------------------------------------------------------------------

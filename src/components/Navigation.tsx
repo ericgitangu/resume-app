@@ -5,6 +5,7 @@ import { useTheme } from "next-themes";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, Sun, Moon, Monitor } from "lucide-react";
 import DownloadButton from "@/components/DownloadButton";
+import { useHydrated } from "@/lib/use-hydrated";
 
 const navItems = [
   { label: "About", href: "#about" },
@@ -14,15 +15,20 @@ const navItems = [
   { label: "Certifications", href: "#certifications" },
 ];
 
+// Declared at module scope (not inside render) so it keeps a stable identity
+// across renders, per react-hooks/static-components.
+function ThemeIcon({ mounted, theme }: { mounted: boolean; theme: string | undefined }) {
+  if (!mounted) return <Monitor className="w-4 h-4" />;
+  if (theme === "system") return <Monitor className="w-4 h-4" />;
+  if (theme === "light") return <Sun className="w-4 h-4" />;
+  return <Moon className="w-4 h-4" />;
+}
+
 export default function Navigation() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [mounted, setMounted] = useState(false);
-  const { theme, setTheme, resolvedTheme } = useTheme();
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  const mounted = useHydrated();
+  const { theme, setTheme } = useTheme();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -40,13 +46,6 @@ export default function Navigation() {
     } else {
       setTheme("system");
     }
-  };
-
-  const ThemeIcon = () => {
-    if (!mounted) return <Monitor className="w-4 h-4" />;
-    if (theme === "system") return <Monitor className="w-4 h-4" />;
-    if (theme === "light") return <Sun className="w-4 h-4" />;
-    return <Moon className="w-4 h-4" />;
   };
 
   const handleNavClick = (href: string) => {
@@ -103,7 +102,7 @@ export default function Navigation() {
                 aria-label="Toggle theme"
                 title={mounted ? `Theme: ${theme}` : "Toggle theme"}
               >
-                <ThemeIcon />
+                <ThemeIcon mounted={mounted} theme={theme} />
               </button>
               <DownloadButton variant="default" />
             </div>
@@ -178,7 +177,7 @@ export default function Navigation() {
                     onClick={cycleTheme}
                     className="w-full flex items-center justify-center gap-2 px-4 py-3 text-sm rounded-lg border border-border hover:bg-secondary/50 transition-colors"
                   >
-                    <ThemeIcon />
+                    <ThemeIcon mounted={mounted} theme={theme} />
                     <span>{mounted ? (theme === "system" ? "System" : theme === "light" ? "Light" : "Dark") : "Theme"}</span>
                   </button>
                 </motion.div>

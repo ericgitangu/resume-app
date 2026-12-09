@@ -1,6 +1,5 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { useTheme } from "next-themes";
 import { motion } from "framer-motion";
 import {
@@ -13,10 +12,10 @@ import {
   Tooltip,
   ResponsiveContainer,
   ReferenceLine,
-  Scatter,
 } from "recharts";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import experienceData from "@/data/experience.json";
+import { useHydrated } from "@/lib/use-hydrated";
 
 // Career level mapping
 const levelMap: Record<string, number> = {
@@ -30,20 +29,22 @@ const levelMap: Record<string, number> = {
 
 const levelLabels = ["Education", "Intern", "Engineer", "Senior", "Lead", "Director"];
 
+type CareerPoint = {
+  year: number;
+  level: number;
+  company: string;
+  role: string;
+  location: string;
+  achievements: string[];
+  isKenyan: boolean;
+  isUS: boolean;
+  isMilestone: boolean;
+  milestoneLabel?: string;
+};
+
 // Generate chart data from experience
 function generateChartData() {
-  const data: Array<{
-    year: number;
-    level: number;
-    company: string;
-    role: string;
-    location: string;
-    achievements: string[];
-    isKenyan: boolean;
-    isUS: boolean;
-    isMilestone: boolean;
-    milestoneLabel?: string;
-  }> = [];
+  const data: CareerPoint[] = [];
 
   // Add education period
   for (let year = 2011; year <= 2015; year++) {
@@ -131,8 +132,13 @@ function generateChartData() {
 
 const chartData = generateChartData();
 
-// Custom tooltip
-const CustomTooltip = ({ active, payload, label }: any) => {
+// Custom tooltip. Recharts injects these props when it clones the element.
+type CareerTooltipProps = {
+  active?: boolean;
+  payload?: Array<{ payload: CareerPoint }>;
+};
+
+const CustomTooltip = ({ active, payload }: CareerTooltipProps) => {
   if (active && payload && payload.length) {
     const data = payload[0].payload;
     return (
@@ -168,11 +174,7 @@ const CustomTooltip = ({ active, payload, label }: any) => {
 
 export default function CareerChart() {
   const { resolvedTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  const mounted = useHydrated();
 
   // Theme-aware colors
   const isDark = mounted && resolvedTheme === "dark";
@@ -250,9 +252,9 @@ export default function CareerChart() {
                       stroke="#6366f1"
                       strokeWidth={3}
                       connectNulls
-                      dot={(props: any) => {
+                      dot={(props: { cx?: number; cy?: number; payload?: CareerPoint }) => {
                         const { cx, cy, payload } = props;
-                        if (payload.isMilestone) {
+                        if (payload?.isMilestone) {
                           return (
                             <circle
                               key={`milestone-${payload.year}`}
@@ -265,7 +267,7 @@ export default function CareerChart() {
                             />
                           );
                         }
-                        if (payload.isKenyan) {
+                        if (payload?.isKenyan) {
                           return (
                             <circle
                               key={`kenya-${payload.year}`}
@@ -278,7 +280,7 @@ export default function CareerChart() {
                             />
                           );
                         }
-                        if (payload.isUS) {
+                        if (payload?.isUS) {
                           return (
                             <circle
                               key={`us-${payload.year}`}
@@ -293,7 +295,7 @@ export default function CareerChart() {
                         }
                         return (
                           <circle
-                            key={`dot-${payload.year}`}
+                            key={`dot-${payload?.year}`}
                             cx={cx}
                             cy={cy}
                             r={4}
