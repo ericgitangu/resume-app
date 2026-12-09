@@ -222,7 +222,7 @@ h1, h2 {
   font-variation-settings: "wdth" 80, "opsz" 96;
   font-size: clamp(3.75rem, 13vw, 9.5rem);
   line-height: 0.88;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.03em;
   color: var(--ap-chalk);
 }
 .ap-intro { display: grid; gap: 0.9rem; max-width: 34ch; }
