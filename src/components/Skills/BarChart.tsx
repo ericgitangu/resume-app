@@ -82,7 +82,7 @@ export default function BarChart() {
             formatter={(value) => [`${value} years`, "Experience"]}
           />
           <Bar dataKey="years" radius={[0, 4, 4, 0]}>
-            {allSkills.map((entry, index) => (
+            {allSkills.map((_, index) => (
               <Cell key={`cell-${index}`} fill={chartColors[index % chartColors.length]} />
             ))}
           </Bar>
