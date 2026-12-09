@@ -61,14 +61,14 @@ const HOLDS: { key: string; lead: string; body: string }[] = [
     body: "LangGraph emits events per node and the API relays them over SSE, so the first agent's sub-issues are on screen while the second is still thinking.",
   },
   {
-    key: "AsyncPostgresSaver",
-    lead: "A failure resumes; it does not restart.",
-    body: "Graph state is checkpointed after every worker. If the Assigner fails, the Decomposer and Estimator results are still there to pick up from.",
+    key: "MemorySaver",
+    lead: "Progress is checkpointed within a run.",
+    body: "The supervisor tracks each worker in-process. It is in-memory because CockroachDB is not compatible with the Postgres checkpointer, so a restart does not resume a run.",
   },
   {
     key: "sliding window",
     lead: "Spend has a ceiling.",
-    body: "Upstash Redis counts requests per workspace in a sliding window, so a retry loop cannot run up the Claude bill.",
+    body: "An in-process sliding-window limiter and a daily run cap bound Claude spend. Upstash Redis is optional, for a distributed limit.",
   },
 ];
 
@@ -76,7 +76,7 @@ const PLACES: { icon: IconType; where: string; what: string }[] = [
   { icon: SiVercel, where: "Vercel", what: "Next.js 14 frontend" },
   { icon: SiGooglecloud, where: "GCP Cloud Run, africa-south1", what: "FastAPI backend, scales to zero" },
   { icon: SiCockroachlabs, where: "CockroachDB Basic", what: "Workspace, project and issue hierarchy" },
-  { icon: SiUpstash, where: "Upstash Redis", what: "Per-workspace rate limiting" },
+  { icon: SiUpstash, where: "Upstash Redis", what: "Optional distributed rate limiting" },
   { icon: SiAnthropic, where: "Anthropic Claude", what: "Structured output through forced tool-use" },
 ];
 
@@ -126,7 +126,7 @@ export default function AgentPlaneCaseStudy() {
               </div>
               {i < STOPS.length - 1 && (
                 <span className="ap-ckpt" style={{ "--d": `${650 + i * 650}ms` } as React.CSSProperties}>
-                  state checkpointed
+                  checkpoint, in memory
                 </span>
               )}
             </li>
