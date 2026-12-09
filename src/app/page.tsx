@@ -5,6 +5,7 @@ import Timeline from "@/components/Experience/Timeline";
 import CareerChart from "@/components/Experience/CareerChart";
 import Skills from "@/components/Skills";
 import ProjectGrid from "@/components/Projects/ProjectGrid";
+import AgentPlaneCaseStudy from "@/components/Projects/AgentPlaneCaseStudy";
 import CertWall from "@/components/Certifications/CertWall";
 import ChatWidget from "@/components/Chatbot/ChatWidget";
 import StarField from "@/components/StarField";
@@ -21,7 +22,7 @@ export default function Home() {
         <CareerChart />
         <Timeline />
         <Skills />
-        <ProjectGrid />
+        <ProjectGrid caseStudies={{ "agent-plane": <AgentPlaneCaseStudy /> }} />
         <CertWall />
         <Footer />
       </main>

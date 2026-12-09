@@ -182,3 +182,88 @@
 section {
   scroll-margin-top: 80px;
 }
+
+/* ---------------------------------------------------------------------------
+   AgentPlane case study (dialog body). Scoped under .ap-study so nothing leaks.
+   A fixed dark "flight recorder" surface in both themes. Hue encodes the agent
+   that produced a value: cyan = decomposer, amber = estimator, rose = assigner.
+   --------------------------------------------------------------------------- */
+.ap-study {
+  --ap-ink: #0b1016;
+  --ap-panel: #111a22;
+  --ap-line: #24343f;
+  --ap-text: #dfe7ea;
+  --ap-muted: #8aa0ad;
+  --ap-dec: #6fd3e6;
+  --ap-est: #f0b35a;
+  --ap-asg: #f09aae;
+  background: var(--ap-ink);
+  color: var(--ap-text);
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  display: grid;
+  gap: clamp(1.75rem, 3vw, 2.5rem);
+}
+.ap-study [data-agent="dec"] { --hue: var(--ap-dec); }
+.ap-study [data-agent="est"] { --hue: var(--ap-est); }
+.ap-study [data-agent="asg"] { --hue: var(--ap-asg); }
+
+.ap-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1.25rem; padding-right: 1.75rem; }
+.ap-title { font-family: var(--font-display), Georgia, serif; font-weight: 400; font-size: clamp(2.75rem, 7vw, 4.5rem); line-height: 0.95; letter-spacing: -0.02em; color: var(--ap-text); }
+.ap-lede { margin-top: 0.75rem; max-width: 46ch; font-size: 1rem; line-height: 1.55; color: var(--ap-muted); }
+.ap-cta { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.6rem 1rem; border: 1px solid var(--ap-dec); border-radius: 0.375rem; color: var(--ap-dec); font-weight: 500; font-size: 0.875rem; transition: background-color 0.15s, color 0.15s; }
+.ap-cta:hover { background: var(--ap-dec); color: var(--ap-ink); }
+.ap-cta:focus-visible, .ap-study a:focus-visible { outline: 2px solid var(--ap-text); outline-offset: 3px; }
+
+.ap-section { display: grid; gap: 1rem; }
+.ap-h3 { font-family: var(--font-display), Georgia, serif; font-size: 1.5rem; font-weight: 400; color: var(--ap-text); }
+
+/* Pipeline trace */
+.ap-trace { position: relative; }
+.ap-stages { display: grid; gap: 0.75rem; list-style: none; padding: 0; margin: 0; }
+@media (min-width: 768px) { .ap-stages { grid-template-columns: repeat(3, 1fr); gap: 1rem; } }
+.ap-stage { position: relative; background: var(--ap-panel); border: 1px solid var(--ap-line); border-top: 2px solid var(--hue); border-radius: 0.25rem; padding: 2.25rem 1rem 1rem; display: grid; gap: 0.5rem; align-content: start; animation: ap-in 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: var(--d, 0ms); }
+.ap-node { position: absolute; top: 0.6rem; left: 1rem; display: grid; place-items: center; width: 1.25rem; height: 1.25rem; border-radius: 9999px; background: var(--hue); color: var(--ap-ink); font-size: 0.7rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.ap-agent { font-family: var(--font-geist-mono), ui-monospace, monospace; font-size: 0.95rem; font-weight: 600; color: var(--hue); }
+.ap-job { font-size: 0.9rem; line-height: 1.45; }
+.ap-guard { display: flex; gap: 0.5rem; margin-top: 0.25rem; padding-top: 0.75rem; border-top: 1px dashed var(--ap-line); font-size: 0.8125rem; line-height: 1.45; color: var(--ap-muted); }
+.ap-guard svg { margin-top: 0.1rem; color: var(--hue); }
+.ap-rail { display: none; }
+@media (min-width: 768px) {
+  .ap-rail { display: block; position: absolute; z-index: 1; top: calc(0.6rem + 0.625rem + 1px); left: 1.6rem; right: 1.6rem; height: 2px; background: var(--ap-line); overflow: hidden; pointer-events: none; }
+  .ap-stage { z-index: 2; }
+  .ap-pulse { position: absolute; top: 0; left: 0; width: 22%; height: 100%; background: linear-gradient(90deg, transparent, var(--ap-dec), var(--ap-est), var(--ap-asg), transparent); animation: ap-run 1.6s 0.15s ease-in-out 1 both; }
+}
+.ap-sample { margin: 0; display: grid; gap: 0.5rem; }
+.ap-sample figcaption { font-size: 0.8125rem; color: var(--ap-muted); max-width: 70ch; }
+.ap-sample table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+.ap-sample th { text-align: left; font-weight: 500; color: var(--ap-muted); padding: 0.4rem 0.75rem; border-bottom: 1px solid var(--ap-line); }
+.ap-sample td { padding: 0.5rem 0.75rem; border-bottom: 1px solid var(--ap-line); color: var(--hue); }
+.ap-sample .ap-num { text-align: right; font-variant-numeric: tabular-nums; font-family: var(--font-geist-mono), ui-monospace, monospace; }
+
+.ap-between { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; }
+@media (min-width: 768px) { .ap-between { grid-template-columns: repeat(3, 1fr); gap: 1.5rem; } }
+.ap-between li { display: flex; gap: 0.75rem; }
+.ap-between svg { margin-top: 0.15rem; flex-shrink: 0; color: var(--ap-dec); }
+.ap-between h4 { font-weight: 600; font-size: 0.95rem; }
+.ap-between p { margin-top: 0.25rem; font-size: 0.875rem; line-height: 1.55; color: var(--ap-muted); }
+
+.ap-places { display: grid; gap: 0; margin: 0; border-top: 1px solid var(--ap-line); }
+.ap-places > div { display: grid; gap: 0.15rem; padding: 0.7rem 0; border-bottom: 1px solid var(--ap-line); }
+@media (min-width: 640px) { .ap-places > div { grid-template-columns: 18rem 1fr; align-items: center; gap: 1rem; } }
+.ap-places dt { display: flex; align-items: center; gap: 0.6rem; font-weight: 500; }
+.ap-places dt svg { color: var(--ap-muted); }
+.ap-places dd { margin: 0; color: var(--ap-muted); font-size: 0.9rem; }
+
+.ap-stack { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.ap-stack li { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.35rem 0.7rem; border: 1px solid var(--ap-line); border-radius: 9999px; font-size: 0.8125rem; background: var(--ap-panel); }
+.ap-stack svg { color: var(--ap-muted); }
+
+.ap-foot { display: flex; gap: 0.75rem; padding: 1rem; border: 1px dashed var(--ap-line); border-radius: 0.25rem; font-size: 0.875rem; line-height: 1.55; color: var(--ap-muted); }
+.ap-foot svg { margin-top: 0.15rem; color: var(--ap-est); }
+
+@keyframes ap-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes ap-run { from { transform: translateX(-100%); } to { transform: translateX(460%); } }
+@media (prefers-reduced-motion: reduce) {
+  .ap-stage, .ap-pulse { animation: none; }
+  .ap-pulse { display: none; }
+}
