@@ -63,7 +63,6 @@ export default function ChatWindow({ onClose }: ChatWindowProps) {
       const reader = response.body?.getReader();
       if (!reader) throw new Error("No reader available");
 
-      let assistantContent = "";
       setMessages((prev) => [...prev, { role: "assistant", content: "" }]);
 
       while (true) {
@@ -71,13 +70,13 @@ export default function ChatWindow({ onClose }: ChatWindowProps) {
         if (done) break;
 
         const text = new TextDecoder().decode(value);
-        assistantContent += text;
 
         setMessages((prev) => {
           const newMessages = [...prev];
+          const last = newMessages[newMessages.length - 1];
           newMessages[newMessages.length - 1] = {
             role: "assistant",
-            content: assistantContent,
+            content: last.content + text,
           };
           return newMessages;
         });
