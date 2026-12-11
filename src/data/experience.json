@@ -218,7 +218,7 @@
       "startDate": "2018-01",
       "endDate": "2019-01",
       "current": false,
-      "description": "",
+      "description": "Video streaming products, in C with embedded assembly where the real-time video streaming engine needed the performance.",
       "achievements": [
         "Wrote C and embedded assembly for petabyte-scale video streaming pipelines with deterministic store-and-replay and zero frame loss, and designed the redundant data paths and self-healing recovery for content delivery."
       ],
@@ -242,13 +242,15 @@
       "description": "Application security platform for static, dynamic and composition analysis of customer code.",
       "achievements": [
         "Built and extended the customer integrations, including the Jira and Visual Studio plugins and the Jenkins and GitLab CI integrations, so customers could run scans and receive findings inside their own pipelines.",
-        "Worked on the core platform in Java (Spring MVC, Spring Boot, Hibernate), C# .NET and Python on Docker, Kubernetes and AWS, including the TLS 1.2 enforcement upgrade for regulated customers."
+        "Worked on the core platform in Java (Spring MVC, Spring Boot, Hibernate), C# .NET and Python on Docker, Kubernetes and AWS, including the TLS 1.2 enforcement upgrade for regulated customers.",
+        "Used C++ in production: maintained the Visual Studio plugin, which was C# on the plugin side with a C++ backend for the integrations team."
       ],
       "technologies": [
         "Java",
         "Spring Boot",
         "Hibernate",
         "C#/.NET",
+        "C++",
         "Python",
         "Jenkins",
         "Docker",
