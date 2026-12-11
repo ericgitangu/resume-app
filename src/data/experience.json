@@ -218,7 +218,7 @@
       "startDate": "2018-01",
       "endDate": "2019-01",
       "current": false,
-      "description": "",
+      "description": "Video streaming products, in C with embedded assembly where the real-time video streaming engine needed the performance.",
       "achievements": [
         "Wrote C and embedded assembly for petabyte-scale video streaming pipelines with deterministic store-and-replay and zero frame loss, and designed the redundant data paths and self-healing recovery for content delivery."
       ],
