@@ -242,8 +242,8 @@
       "description": "Application security platform for static, dynamic and composition analysis of customer code.",
       "achievements": [
         "Built and extended the customer integrations, including the Jira and Visual Studio plugins and the Jenkins and GitLab CI integrations, so customers could run scans and receive findings inside their own pipelines.",
-        "Worked on the core platform in Java (Spring MVC, Spring Boot, Hibernate), C# .NET and Python on Docker, Kubernetes and AWS, including the TLS 1.2 enforcement upgrade for regulated customers.",
-        "Used C++ in production: maintained the Visual Studio plugin, which was C# on the plugin side with a C++ backend for the integrations team."
+        "Maintained the Visual Studio plugin in production: C# on the plugin side, with a C++ backend for the integrations team.",
+        "Worked on the core platform in Java (Spring MVC, Spring Boot, Hibernate), C# .NET and Python on Docker, Kubernetes and AWS, including the TLS 1.2 enforcement upgrade for regulated customers."
       ],
       "technologies": [
         "Java",
