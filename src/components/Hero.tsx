@@ -3,18 +3,20 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Github, Linkedin, Globe, Mail, MapPin, MessageCircle, Plane, Phone } from "lucide-react";
-import { FaXTwitter, FaDev, FaQuora } from "react-icons/fa6";
+import { FaXTwitter, FaDev, FaQuora, FaDiscord } from "react-icons/fa6";
 import type { ElementType } from "react";
 import { Button } from "@/components/ui/button";
 import resumeData from "@/data/resume.json";
 
-// Crawlable rel="me" social links (identity for search/SEO).
-const socialLinks: { icon: ElementType; href: string; label: string }[] = [
+// Crawlable rel="me" social links (identity for search/SEO). `me: false` marks
+// links that aren't a profile of Eric (the Discord server invite).
+const socialLinks: { icon: ElementType; href: string; label: string; me?: boolean }[] = [
   { icon: Linkedin, href: resumeData.contact.linkedin, label: "LinkedIn" },
   { icon: Github, href: resumeData.contact.github, label: "GitHub" },
   { icon: FaXTwitter as ElementType, href: resumeData.contact.x, label: "X" },
   { icon: FaDev as ElementType, href: resumeData.contact.devto, label: "dev.to" },
   { icon: FaQuora as ElementType, href: resumeData.contact.quora, label: "Quora" },
+  { icon: FaDiscord as ElementType, href: resumeData.contact.discord, label: "Discord", me: false },
   { icon: Globe, href: resumeData.contact.portfolio, label: "Portfolio" },
   { icon: Mail, href: `mailto:${resumeData.contact.email}`, label: "Email" },
 ];
@@ -153,7 +155,7 @@ export default function Hero() {
                 key={link.label}
                 href={link.href}
                 target="_blank"
-                rel="me noopener noreferrer"
+                rel={link.me === false ? "noopener noreferrer" : "me noopener noreferrer"}
                 className="p-2.5 sm:p-3 rounded-full bg-secondary/50 hover:bg-secondary text-secondary-foreground transition-colors"
                 aria-label={link.label}
               >
