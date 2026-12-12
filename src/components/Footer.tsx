@@ -21,7 +21,7 @@ export default function Footer() {
         </div>
 
         <div className="mt-4 flex flex-wrap justify-center gap-4 text-xs">
-          {/* Crawlable rel="me" social links. TODO(social): add Reddit, Quora, Discord once provided — do not guess handles. */}
+          {/* Crawlable rel="me" social links. TODO(social): add Reddit, Quora once provided — do not guess handles. */}
           <a
             href={resumeData.contact.linkedin}
             target="_blank"
@@ -53,6 +53,14 @@ export default function Footer() {
             className="hover:text-foreground transition-colors"
           >
             dev.to
+          </a>
+          <a
+            href={resumeData.contact.discord}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-foreground transition-colors"
+          >
+            Discord
           </a>
           <a
             href={resumeData.contact.portfolio}
