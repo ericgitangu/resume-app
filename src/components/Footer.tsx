@@ -2,10 +2,24 @@
 
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { MapPin, Phone, Plane } from "lucide-react";
+import { Github, Linkedin, Globe, MapPin, Phone, Plane } from "lucide-react";
+import { FaXTwitter, FaDev, FaDiscord } from "react-icons/fa6";
+import type { ElementType } from "react";
 import resumeData from "@/data/resume.json";
 
 const titles = ["Lead", "Architect"];
+
+// Identity links shown as brand icons (matches the Hero and portfolio). rel="me" on the
+// identity profiles for SEO; Discord is an invite, not an identity, so no rel="me".
+// TODO(social): add Reddit, Quora once provided — do not guess handles.
+const socialLinks: { icon: ElementType; href: string; label: string; rel: string; hover: string }[] = [
+  { icon: Linkedin, href: resumeData.contact.linkedin, label: "LinkedIn", rel: "me noopener noreferrer", hover: "hover:text-[#0a66c2]" },
+  { icon: Github, href: resumeData.contact.github, label: "GitHub", rel: "me noopener noreferrer", hover: "hover:text-foreground" },
+  { icon: FaXTwitter as ElementType, href: resumeData.contact.x, label: "X", rel: "me noopener noreferrer", hover: "hover:text-foreground" },
+  { icon: FaDev as ElementType, href: resumeData.contact.devto, label: "dev.to", rel: "me noopener noreferrer", hover: "hover:text-foreground" },
+  { icon: FaDiscord as ElementType, href: resumeData.contact.discord, label: "Discord", rel: "noopener noreferrer", hover: "hover:text-[#5865f2]" },
+  { icon: Globe, href: resumeData.contact.portfolio, label: "Portfolio", rel: "me noopener noreferrer", hover: "hover:text-primary" },
+];
 
 export default function Footer() {
   return (
@@ -20,56 +34,19 @@ export default function Footer() {
           />
         </div>
 
-        <div className="mt-4 flex flex-wrap justify-center gap-4 text-xs">
-          {/* Crawlable rel="me" social links. TODO(social): add Reddit, Quora once provided — do not guess handles. */}
-          <a
-            href={resumeData.contact.linkedin}
-            target="_blank"
-            rel="me noopener noreferrer"
-            className="hover:text-foreground transition-colors"
-          >
-            LinkedIn
-          </a>
-          <a
-            href={resumeData.contact.github}
-            target="_blank"
-            rel="me noopener noreferrer"
-            className="hover:text-foreground transition-colors"
-          >
-            GitHub
-          </a>
-          <a
-            href={resumeData.contact.x}
-            target="_blank"
-            rel="me noopener noreferrer"
-            className="hover:text-foreground transition-colors"
-          >
-            X
-          </a>
-          <a
-            href={resumeData.contact.devto}
-            target="_blank"
-            rel="me noopener noreferrer"
-            className="hover:text-foreground transition-colors"
-          >
-            dev.to
-          </a>
-          <a
-            href={resumeData.contact.discord}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hover:text-foreground transition-colors"
-          >
-            Discord
-          </a>
-          <a
-            href={resumeData.contact.portfolio}
-            target="_blank"
-            rel="me noopener noreferrer"
-            className="hover:text-foreground transition-colors"
-          >
-            Portfolio
-          </a>
+        <div className="mt-4 flex flex-wrap justify-center gap-4">
+          {socialLinks.map((link) => (
+            <a
+              key={link.label}
+              href={link.href}
+              target="_blank"
+              rel={link.rel}
+              aria-label={link.label}
+              className={`text-muted-foreground transition-colors ${link.hover}`}
+            >
+              <link.icon className="w-5 h-5" />
+            </a>
+          ))}
         </div>
       </div>
     </footer>
