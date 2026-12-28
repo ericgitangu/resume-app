@@ -1,5 +1,12 @@
 import { anthropic, CHAT_MODEL } from "@/lib/anthropic";
 import { SYSTEM_PROMPT, getRelevantContext } from "@/lib/rag";
+import {
+  MAX_BODY_BYTES,
+  clientKey,
+  isSameOrigin,
+  parseMessages,
+  rateLimit,
+} from "@/lib/chat-guard";
 
 export const runtime = "edge";
 
@@ -9,10 +16,33 @@ export async function POST(req: Request) {
       return new Response("Anthropic API key not configured", { status: 503 });
     }
 
-    const { messages } = await req.json();
+    if (!isSameOrigin(req)) {
+      return new Response("Forbidden", { status: 403 });
+    }
 
-    if (!messages || !Array.isArray(messages)) {
-      return new Response("Invalid messages format", { status: 400 });
+    const limit = rateLimit(clientKey(req));
+    if (!limit.ok) {
+      return new Response("Too many requests", {
+        status: 429,
+        headers: { "Retry-After": String(limit.retryAfterSeconds) },
+      });
+    }
+
+    const rawBody = await req.text();
+    if (new TextEncoder().encode(rawBody).length > MAX_BODY_BYTES) {
+      return new Response("Request too large", { status: 413 });
+    }
+
+    let body: unknown;
+    try {
+      body = JSON.parse(rawBody);
+    } catch {
+      return new Response("Invalid JSON", { status: 400 });
+    }
+
+    const parsed = parseMessages(body);
+    if ("error" in parsed) {
+      return new Response(parsed.error, { status: 400 });
     }
 
     // Get resume context
@@ -21,18 +51,12 @@ export async function POST(req: Request) {
     // Build system prompt with context
     const systemPrompt = `${SYSTEM_PROMPT}\n\n---\n\nHere is Eric's complete professional profile for reference:\n\n${context}`;
 
-    // Convert messages to Anthropic format (role: user/assistant only)
-    const anthropicMessages = messages.map((msg: { role: string; content: string }) => ({
-      role: (msg.role === "user" ? "user" : "assistant") as "user" | "assistant",
-      content: msg.content,
-    }));
-
     // Create streaming response with Claude
     const response = await anthropic.messages.stream({
       model: CHAT_MODEL,
       max_tokens: 1000,
       system: systemPrompt,
-      messages: anthropicMessages,
+      messages: parsed.messages,
     });
 
     // Convert to readable stream
